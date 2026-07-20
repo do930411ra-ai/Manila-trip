@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANILA CALLING — XG THE CORE 行程表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1628;
+    --teal:#0F5C5C;
+    --teal-light:#1A7A72;
+    --coral:#FF6B4A;
+    --neon:#FF2A97;
+    --neon-cyan:#3FE8D5;
+    --gold:#F4C263;
+    --cream:#FFF8ED;
+    --ink:#08121C;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--navy);
+    color:var(--cream);
+    font-family:'Poppins', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  .mono{ font-family:'Space Mono', monospace; }
+  a{ color:inherit; }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 20px 120px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,42,151,0.35), transparent 60%),
+      linear-gradient(180deg, #1a0f3d 0%, #3d1a4e 22%, #7a2e5c 42%, #ff6b4a 68%, #ffb35c 82%, #0A1628 100%);
+    overflow:hidden;
+  }
+  .hero .sun{
+    position:absolute;
+    bottom:26%;
+    width:220px; height:220px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #FFE8B0, var(--gold) 55%, var(--coral) 100%);
+    box-shadow:0 0 90px 30px rgba(255,178,92,0.45);
+    opacity:0.9;
+  }
+  .hero .palms{
+    position:absolute; bottom:0; left:0; width:100%; height:38%;
+    background:linear-gradient(0deg, var(--navy) 15%, transparent 100%);
+  }
+  .hero-eyebrow{
+    font-family:'Space Mono', monospace;
+    letter-spacing:0.35em;
+    font-size:0.72rem;
+    color:var(--neon-cyan);
+    margin-bottom:18px;
+    z-index:2;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 9vw, 6.2rem);
+    z-index:2;
+    line-height:0.95;
+    text-shadow:0 0 40px rgba(255,42,151,0.5);
+  }
+  .hero h1 span{ color:var(--gold); display:block; font-size:0.4em; letter-spacing:0.15em; margin-top:10px;}
+  .hero-sub{
+    z-index:2;
+    margin-top:22px;
+    font-size:1.05rem;
+    color:var(--cream);
+    opacity:0.9;
+    max-width:560px;
+  }
+  .boarding-strip{
+    z-index:2;
+    margin-top:40px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    background:rgba(255,248,237,0.06);
+    border:1px solid rgba(255,248,237,0.25);
+    backdrop-filter:blur(6px);
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .boarding-strip .seg{
+    padding:16px 24px;
+    border-right:1px dashed rgba(255,248,237,0.3);
+    text-align:left;
+  }
+  .boarding-strip .seg:last-child{ border-right:none; }
+  .boarding-strip .seg small{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:0.62rem;
+    letter-spacing:0.15em;
+    color:var(--gold);
+    margin-bottom:4px;
+  }
+  .boarding-strip .seg strong{ font-size:0.95rem; }
+
+  .wave-divider{
+    display:block; width:100%; line-height:0;
+  }
+
+  /* ===== SECTION WRAP ===== */
+  .section{ padding:70px 20px 90px; position:relative;}
+  .section-inner{ max-width:760px; margin:0 auto; }
+  .day-tag{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.3em;
+    color:var(--neon-cyan);
+    margin-bottom:6px;
+  }
+  .day-title{ font-size:clamp(1.8rem,5vw,3rem); margin-bottom:6px;}
+  .day-desc{ opacity:0.85; max-width:520px; margin-bottom:40px; font-size:0.95rem;}
+
+  /* tropical day style */
+  .day-tropical{ background:linear-gradient(180deg, var(--navy), var(--teal) 8%, var(--teal) 92%, var(--navy)); }
+  .day-tropical .day-tag{ color:var(--gold); }
+
+  /* concert day style */
+  .day-concert{
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(255,42,151,0.25), transparent 55%),
+      radial-gradient(ellipse at 80% 90%, rgba(63,232,213,0.18), transparent 55%),
+      var(--ink);
+  }
+  .day-concert .day-tag{ color:var(--neon); }
+  .day-concert .day-title{ color:var(--cream); text-shadow:0 0 22px rgba(255,42,151,0.65), 0 0 46px rgba(63,232,213,0.25);}
+
+  /* ===== TIMELINE ITEM ===== */
+  .item{
+    display:grid;
+    grid-template-columns:78px 1fr;
+    gap:18px;
+    margin-bottom:26px;
+    position:relative;
+  }
+  .item::before{
+    content:'';
+    position:absolute;
+    left:38px; top:36px; bottom:-26px;
+    width:1px;
+    background:rgba(255,248,237,0.18);
+  }
+  .item:last-child::before{ display:none; }
+  .item .time{
+    font-family:'Space Mono', monospace;
+    font-size:0.82rem;
+    color:var(--gold);
+    padding-top:14px;
+    position:relative;
+  }
+  .item .time::after{
+    content:'';
+    position:absolute;
+    left:36px; top:18px;
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 4px rgba(244,194,99,0.18);
+  }
+  .day-concert .item .time{ color:var(--neon); }
+  .day-concert .item .time::after{ background:var(--neon); box-shadow:0 0 10px 2px var(--neon), 0 0 0 4px rgba(255,42,151,0.18); }
+
+  .card{
+    background:rgba(255,248,237,0.06);
+    border:1px solid rgba(255,248,237,0.14);
+    border-radius:16px;
+    padding:18px 20px;
+  }
+  .card h3{ font-family:'Poppins',sans-serif; text-transform:none; font-weight:600; font-size:1.05rem; letter-spacing:0; margin-bottom:6px;}
+  .card p{ font-size:0.88rem; opacity:0.85; margin-bottom:12px; }
+  .rating{ color:var(--gold); font-family:'Space Mono',monospace; font-size:0.78rem; margin-left:8px;}
+  .tags{ display:flex; gap:8px; flex-wrap:wrap; }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.76rem;
+    padding:7px 14px;
+    border-radius:999px;
+    text-decoration:none;
+    font-weight:600;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .pill:hover{ transform:translateY(-2px); }
+  .pill.maps{ background:var(--teal-light); color:var(--cream); box-shadow:0 0 0 1px rgba(255,248,237,0.2) inset;}
+  .day-concert .pill.maps{ background:rgba(63,232,213,0.15); color:var(--neon-cyan); box-shadow:0 0 0 1px rgba(63,232,213,0.4) inset;}
+  .pill.article{ background:transparent; color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
+  .pill.warn{ background:rgba(255,107,74,0.15); color:var(--coral); box-shadow:0 0 0 1px var(--coral) inset; font-weight:600;}
+
+  .note{
+    margin-top:6px;
+    font-size:0.82rem;
+    color:var(--coral);
+    background:rgba(255,107,74,0.1);
+    border-left:3px solid var(--coral);
+    padding:8px 12px;
+    border-radius:0 8px 8px 0;
+  }
+
+  /* ===== TICKET (concert hero card) ===== */
+  .ticket{
+    position:relative;
+    background:linear-gradient(135deg, #1a0e2e, #2b0f3d);
+    border:1px solid rgba(255,42,151,0.4);
+    border-radius:18px;
+    padding:26px 26px 26px 30px;
+    margin-bottom:44px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    box-shadow:0 0 40px rgba(255,42,151,0.15);
+  }
+  .ticket::before,.ticket::after{
+    content:'';
+    position:absolute;
+    width:26px; height:26px;
+    background:var(--ink);
+    border-radius:50%;
+    top:50%; transform:translateY(-50%);
+  }
+  .ticket::before{ left:-13px; }
+  .ticket::after{ right:-13px; }
+  .ticket .t-main .eyebrow{ font-family:'Space Mono',monospace; font-size:0.68rem; color:var(--neon-cyan); letter-spacing:0.2em; margin-bottom:6px;}
+  .ticket .t-main h3{ font-family:'Anton',sans-serif; font-size:1.6rem; text-transform:uppercase; color:var(--cream); text-shadow:0 0 18px rgba(255,42,151,0.6);}
+  .ticket .t-main p{ font-size:0.85rem; opacity:0.75; margin-top:4px;}
+  .ticket .t-time{ text-align:right; font-family:'Space Mono',monospace; }
+  .ticket .t-time .big{ font-size:2rem; color:var(--gold); line-height:1;}
+  .ticket .t-time small{ font-size:0.68rem; opacity:0.7; letter-spacing:0.1em;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:60px 20px 80px;
+    text-align:center;
+    background:var(--navy);
+  }
+  footer h3{ font-size:1.3rem; margin-bottom:14px; color:var(--gold); }
+  footer p{ opacity:0.7; font-size:0.85rem; max-width:520px; margin:0 auto 6px; }
+  .stamp{
+    display:inline-block;
+    margin-top:26px;
+    padding:10px 20px;
+    border:1px dashed rgba(255,248,237,0.35);
+    border-radius:10px;
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.15em;
+    color:var(--neon-cyan);
+  }
+
+  @media (max-width:520px){
+    .item{ grid-template-columns:58px 1fr; }
+    .item .time::after{ left:26px; }
+    .item::before{ left:28px; }
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .glow-pulse{ animation:pulse 3.2s ease-in-out infinite; }
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.75; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="sun glow-pulse"></div>
+  <div class="hero-eyebrow">TAIPEI ✈ MANILA · 2026.07.21 – 07.23</div>
+  <h1>Manila<br>Calling<span>XG WORLD TOUR: THE CORE</span></h1>
+  <p class="hero-sub">三天兩夜・古蹟散策 × 海灣夕陽 × BGC 購物 × 演唱會之夜。帳篷已收好，SPF 記得補，我們出發。</p>
+  <div class="boarding-strip">
+    <div class="seg"><small>DEPART</small><strong>TPE → MNL 07:10</strong></div>
+    <div class="seg"><small>ARRIVE</small><strong>09:30 · JX785</strong></div>
+    <div class="seg"><small>STAY</small><strong>Dragons Keep Bnb · Parañaque</strong></div>
+    <div class="seg"><small>RETURN</small><strong>MNL → TPE 10:45 · JX786</strong></div>
+  </div>
+  <svg class="wave-divider" viewBox="0 0 1440 120" style="position:absolute;bottom:0;left:0;width:100%;" preserveAspectRatio="none">
+    <path fill="#0A1628" d="M0,64L60,58.7C120,53,240,43,360,48C480,53,600,75,720,80C840,85,960,75,1080,64C1200,53,1320,43,1380,37.3L1440,32L1440,120L0,120Z"></path>
+  </svg>
+</section>
+
+<!-- ================= DAY 1 ================= -->
+<section class="section day-tropical">
+  <div class="section-inner">
+    <div class="day-tag">DAY 01 · 07.21 TUE</div>
+    <h2 class="day-title">古蹟散策 & BGC 購物夜</h2>
+    <p class="day-desc">落地後直奔王城區，走完歷史一圈再殺到 BGC 逛街吃晚餐，行程集中不繞路。</p>
+
+    <div class="item">
+      <div class="time">09:30</div>
+      <div class="card">
+        <h3>抵達 NAIA 機場，入境 + 提領行李</h3>
+        <p>STARLUX JX785，落地後預留約 1–1.5 小時通關與拿行李。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Ninoy+Aquino+International+Airport" target="_blank">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">12:00</div>
+      <div class="card">
+        <h3>午餐：Ilustrado Restaurant <span class="rating">★4.5</span></h3>
+        <p>Intramuros 內的菲律賓菜餐廳，古蹟建築用餐氛圍佳。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Ilustrado+Restaurant+Intramuros+Manila" target="_blank">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">13:00</div>
+      <div class="card">
+        <h3>聖地亞哥堡 Fort Santiago</h3>
+        <p>16 世紀西班牙古堡，José Rizal 紀念館所在地。開放 08:00–18:00，門票 ₱75。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Fort+Santiago+Manila" target="_blank">📍 Google Maps</a>
+          <a class="pill article" href="https://momentbook.app/en/guides/fort-santiago-manila-ticket-hours-guide-2026-06-05" target="_blank">📖 開放時間攻略</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">14:15</div>
+      <div class="card">
+        <h3>卡撒馬尼拉博物館 Casa Manila</h3>
+        <p>殖民時期古宅博物館，週二至週日 09:00–18:00（週一公休）。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Casa+Manila+Intramuros" target="_blank">📍 Google Maps</a>
+          <a class="pill article" href="https://visitfortsantiago.com/amenity/welcome-to-casa-manila/" target="_blank">📖 參觀資訊</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">15:15</div>
+      <div class="card">
+        <h3>聖奧古斯丁教堂 San Agustin Church</h3>
+        <p>菲律賓最古老石造教堂、UNESCO 世界遺產，就在 Casa Manila 對面，順路加碼推薦。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=San+Agustin+Church+Manila" target="_blank">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">16:30</div>
+      <div class="card">
+        <h3>Bonifacio High Street <span class="rating">★4.7</span></h3>
+        <p>BGC 開放式商圈，這份清單裡評價最高的一站，適合拍照逛街。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Bonifacio+High+Street+Taguig" target="_blank">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">18:00</div>
+      <div class="card">
+        <h3>Venice Grand Canal Mall <span class="rating">★4.5</span></h3>
+        <p>義式風情＋貢多拉船的特色商場，晚餐前散步拍照剛剛好。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Venice+Grand+Canal+Mall+Taguig" target="_blank">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">19:00</div>
+      <div class="card">
+        <h3>BGC 晚餐</h3>
+        <p>Bonifacio High Street 周邊餐廳選擇非常多，現場選喜歡的即可。</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">20:30</div>
+      <div class="card">
+        <h3>TPE Taipei Spa（Arnaiz 旗艦店） <span class="rating">★4.2</span></h3>
+        <p>按摩放鬆二選一：這天做，Day2 演唱會前就不用再排一次。若太累也可以直接改成 BGC 找間酒吧喝一杯。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=TPE+Taipei+Spa+Arnaiz+Makati" target="_blank">📍 Google Maps</a>
+        </div>
+        <div class="note">⚠️ 按摩僅需二選一（Day1 或 Day2），別重複安排，留點體力給演唱會。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">21:30+</div>
+      <div class="card">
+        <h3>返回 Airbnb</h3>
+        <p>Imperial Plaza, Diosdado Macapagal Blvd, 帕拉納克。約 45–60 分鐘車程，記得提前跟房東協調晚間 check-in。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Imperial+Plaza+Diosdado+Macapagal+Boulevard+Paranaque" target="_blank">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY 2 — CONCERT ================= -->
+<section class="section day-concert">
+  <div class="section-inner">
+    <div class="day-tag">DAY 02 · 07.22 WED</div>
+    <h2 class="day-title">Manila Bay & XG THE CORE</h2>
+    <p class="day-desc">整天留在 MOA／帕拉納克周邊，不再跑遠，降低塞車風險，晚上輕鬆走去看演唱會。</p>
+
+    <div class="ticket">
+      <div class="t-main">
+        <div class="eyebrow">ADMIT ONE · XG WORLD TOUR</div>
+        <h3>THE CORE — IN MANILA</h3>
+        <p>SM Mall of Asia Arena</p>
+      </div>
+      <div class="t-time">
+        <div class="big">20:00</div>
+        <small>DOORS 18:30 · 3 歲以下不可入場</small>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">09:00</div>
+      <div class="card">
+        <h3>悠閒早餐、睡到自然醒</h3>
+        <p>前一天跑很滿，這天當緩衝日，不用趕。</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">10:00</div>
+      <div class="card">
+        <h3>Ayala Malls Manila Bay <span class="rating">★4.7</span> ＋ SM Mall of Asia <span class="rating">★4.5</span></h3>
+        <p>海灣景色、隨意逛街拍照，兩個商場步行可達彼此。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Ayala+Malls+Manila+Bay" target="_blank">📍 Ayala Malls</a>
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=SM+Mall+of+Asia" target="_blank">📍 SM Mall of Asia</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">11:30</div>
+      <div class="card">
+        <h3>SM Mall of Asia Arena 領票</h3>
+        <p>此時段為預留時間，實際領票開放時段請以官方售票平台公告為準。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=SM+Mall+of+Asia+Arena" target="_blank">📍 Google Maps</a>
+          <a class="pill warn" href="https://www.google.com/search?q=XG+WORLD+TOUR+THE+CORE+Manila+ticket+claiming+schedule" target="_blank">🔍 查詢領票時段</a>
+        </div>
+        <div class="note">⚠️ 務必事先在購票平台確認實際開放領票時間，此段行程可能需要往後調整。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">12:00</div>
+      <div class="card">
+        <h3>午餐</h3>
+        <p>SM Mall of Asia 或 Ayala Malls Manila Bay 美食街，選擇多。</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">13:00</div>
+      <div class="card">
+        <h3>按摩：Numi Wellness / Wensha Spa（擇一）</h3>
+        <p>就在 MOA 周邊、走路可達，評價都不錯。若 Day1 已經按摩過，這段可以改成海濱散步、咖啡廳耍廢。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Numi+Wellness+Pasay" target="_blank">📍 Numi Wellness</a>
+          <a class="pill article" href="https://www.tripadvisor.com/Attraction_Review-g298452-d15293343-Reviews-Numi_Wellness-Pasay_Metro_Manila_Luzon.html" target="_blank">📖 評論</a>
+          <a class="pill article" href="https://www.yelp.com/search?cflt=spas&find_loc=Pasay,+Metro+Manila" target="_blank">📖 Pasay Spa 推薦清單</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">15:00</div>
+      <div class="card">
+        <h3>回 Airbnb 梳洗、換裝、準備進場</h3>
+        <p>自由時間，補妝、拍應援照、休息。</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">17:00</div>
+      <div class="card">
+        <h3>晚餐</h3>
+        <p>MOA / Seaside Blvd 一帶餐廳選擇多。</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">18:00</div>
+      <div class="card">
+        <h3>前往 MOA Arena，安檢排隊、逛周邊商品</h3>
+        <p>演唱會場館排隊安檢建議提前 1.5–2 小時抵達。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=SM+Mall+of+Asia+Arena" target="_blank">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">20:00</div>
+      <div class="card">
+        <h3>🎤 XG WORLD TOUR: THE CORE IN MANILA</h3>
+        <p>LEFT RIGHT、WOKE UP、HYPNOTIZE、ROCK THE BOAT — 盡情享受！</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAY 3 ================= -->
+<section class="section day-tropical">
+  <div class="section-inner">
+    <div class="day-tag">DAY 03 · 07.23 THU</div>
+    <h2 class="day-title">收心回程日</h2>
+    <p class="day-desc">回程班機 10:45 起飛，早上幾乎沒有活動時間，不建議再排任何行程。</p>
+
+    <div class="item">
+      <div class="time">06:30</div>
+      <div class="card">
+        <h3>起床、簡單早餐、收行李</h3>
+        <p>演唱會隔天，體力有限，這天純粹是「移動日」。</p>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">07:00</div>
+      <div class="card">
+        <h3>提早退房</h3>
+        <p>Airbnb 官方退房時間是 11:00，但飛機 10:45 起飛，請提前告知房東 Dragons Keep Bnb 會提早退房。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Imperial+Plaza+Diosdado+Macapagal+Boulevard+Paranaque" target="_blank">📍 Google Maps</a>
+        </div>
+        <div class="note">⚠️ 退房時間（11:00）晚於飛機起飛時間（10:45），請提前跟房東溝通。</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">07:30</div>
+      <div class="card">
+        <h3>前往機場</h3>
+        <p>Airbnb 離 NAIA 很近，抓 15–30 分鐘車程含緩衝。</p>
+        <div class="tags">
+          <a class="pill maps" href="https://www.google.com/maps/search/?api=1&query=Ninoy+Aquino+International+Airport" target="_blank">📍 Google Maps</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="time">10:45</div>
+      <div class="card">
+        <h3>✈ MNL → TPE，JX786 起飛</h3>
+        <p>抵達台北時間約 13:00。行程結束，謝謝收看，晚安。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>TRIP NOTES</h3>
+  <p>1. 按摩僅二選一（Day1 TPE Spa／Day2 MOA 周邊），避免重複安排。</p>
+  <p>2. 領票時間請務必以官方售票平台公告為準。</p>
+  <p>3. Day3 退房時間請提前跟房東溝通，早上不建議再安排任何行程。</p>
+  <div class="stamp">MANILA · JUL 2026 · XG THE CORE</div>
+</footer>
+
+</body>
+</html>
